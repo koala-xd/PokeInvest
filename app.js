@@ -1,5 +1,11 @@
 function anzeigen() {
-  var seite = location.hash.slice(1).split('/')[0]
+  var pfad = location.hash.slice(1).split('/')
+  var seite = pfad[0]
+  var id = pfad[1]
+  if (seite === 'karte' && !Object.prototype.hasOwnProperty.call(karten, id)) {
+    seite = 'markt'
+  }
+  if (seite === 'karte') details(id)
   if (['dashboard', 'sammlung', 'markt', 'karte', 'watchlist'].indexOf(seite) === -1) {
     seite = 'dashboard'
   }

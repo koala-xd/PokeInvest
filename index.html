@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PokéInvest</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="karten.js"></script>
+  <script defer src="markt.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -38,10 +40,24 @@
     </section>
     <section id="markt" hidden>
       <h1>Karten entdecken</h1>
+      <div class="filter">
+        <input id="suche" type="search" aria-label="Karte suchen" placeholder="Pokémon-Karte, Edition oder Nummer suchen …">
+        <select id="edition" aria-label="Edition">
+          <option value="">Alle Editionen</option>
+        </select>
+      </div>
+      <div id="treffer"></div>
     </section>
     <section id="karte" hidden>
       <a href="#markt">← Zum Markt</a>
-      <h1>Kartendetails</h1>
+      <div class="box details">
+        <img id="bild" alt="Kartenansicht">
+        <div>
+          <h1>Kartendetails</h1>
+          <div id="infos"></div>
+          <div class="aktionen"></div>
+        </div>
+      </div>
     </section>
     <section id="watchlist" hidden>
       <h1>Meine Watchlist</h1>
