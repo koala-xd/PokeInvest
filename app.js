@@ -1,0 +1,23 @@
+function anzeigen() {
+  var seite = location.hash.slice(1).split('/')[0]
+  if (['dashboard', 'sammlung', 'markt', 'karte', 'watchlist'].indexOf(seite) === -1) {
+    seite = 'dashboard'
+  }
+
+  var bereiche = document.querySelectorAll('section')
+  for (var i = 0; i < bereiche.length; i++) {
+    var bereich = bereiche[i]
+    bereich.hidden = bereich.id !== seite
+  }
+  var aktiv = seite === 'karte' ? 'markt' : seite
+  var links = document.querySelectorAll('nav a')
+  for (var i = 0; i < links.length; i++) {
+    var link = links[i]
+    link.classList.toggle('aktiv', link.hash === '#' + aktiv)
+  }
+  document.title = document.querySelector('section:not([hidden]) h1').textContent + ' – PokéInvest'
+  window.scrollTo(0, 0)
+}
+
+window.onhashchange = anzeigen
+anzeigen()
