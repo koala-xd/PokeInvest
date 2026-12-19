@@ -83,7 +83,7 @@ button, .knopf {
   font-weight: bold;
   cursor: pointer;
 }
-.titel, .filter { flex-wrap: wrap; }
+.titel, .aktionen, .filter { flex-wrap: wrap; }
 .titel, .filter, .details { margin: 18px 0; }
 .titel:first-child { margin-top: 0; }
 .titel { justify-content: space-between; }

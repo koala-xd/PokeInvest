@@ -8,6 +8,7 @@
   <script defer src="karten.js"></script>
   <script defer src="markt.js"></script>
   <script defer src="sammlung.js"></script>
+  <script defer src="watchlist.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -70,12 +71,26 @@
           <div id="infos"></div>
           <div class="aktionen">
             <button type="button" class="gelb" id="hinzufuegen">+ In Sammlung</button>
+            <button id="alarmKnopf">Preisalarm</button>
+            <button id="beobachten">Beobachten</button>
           </div>
         </div>
       </div>
     </section>
     <section id="watchlist" hidden>
-      <h1>Meine Watchlist</h1>
+      <div class="titel">
+        <h1>Meine Watchlist</h1>
+        <a class="knopf gelb" href="#markt">+ Karte beobachten</a>
+      </div>
+      <div class="box liste">
+        <table>
+          <thead>
+            <tr><th>Karte</th><th>Marktwert</th><th>Zielpreis</th><th>Preisalarm</th><th></th></tr>
+          </thead>
+          <tbody id="beobachtet"></tbody>
+        </table>
+        <p id="keineKarten">Deine Watchlist ist leer. Im Markt kannst du Karten beobachten.</p>
+      </div>
     </section>
   </main>
   <dialog id="kauf">
@@ -99,6 +114,27 @@
       <div class="aktionen">
         <button type="button" onclick="this.closest('dialog').close()">Abbrechen</button>
         <button class="gelb">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="alarm">
+    <form>
+      <h2>Preisalarm</h2>
+      <b id="alarmKarte"></b>
+      <label>Benachrichtigen, wenn der Preis
+        <select name="richtung">
+          <option value="hoch">über … steigt</option>
+          <option value="runter">unter … fällt</option>
+        </select>
+      </label>
+      <label>Preis
+        <input type="number" name="ziel" min="0.01" step="0.01" max="9999999" required autofocus>
+      </label>
+      <small>Der Alarm erscheint in deiner Watchlist. Die Preise sind simuliert.</small>
+      <button type="button" id="loeschen">Alarm löschen</button>
+      <div class="aktionen">
+        <button type="button" onclick="this.closest('dialog').close()">Abbrechen</button>
+        <button class="gelb">Alarm speichern</button>
       </div>
     </form>
   </dialog>

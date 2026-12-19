@@ -5,7 +5,11 @@ function anzeigen() {
   if (seite === 'karte' && !Object.prototype.hasOwnProperty.call(karten, id)) {
     seite = 'markt'
   }
-  if (seite === 'karte') details(id)
+  if (seite === 'karte') {
+    details(id)
+    zeigeAktionen(id)
+  }
+  if (seite === 'watchlist') zeigeWatchlist()
   if (seite === 'sammlung') {
     zeigeSammlung()
   }
