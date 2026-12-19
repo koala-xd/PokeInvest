@@ -62,10 +62,10 @@ function zeigeSammlung() {
         var zeile = tabelle.insertRow();
         zeile.innerHTML =
             '<td>' + kartenLink(kauf.id) + '</td>' +
-            '<td>' + kauf.anzahl + '</td>' +
-            '<td>' + euro(kauf.preis) + '<br><small>' + kauf.datum.split('-').reverse().join('.') + '</small></td>' +
-            '<td>' + euro(karten[kauf.id].preis) + '</td>' +
-            '<td></td>' +
+            '<td data-label="Anzahl">' + kauf.anzahl + '</td>' +
+            '<td data-label="Kaufpreis je Karte"><span>' + euro(kauf.preis) + '<br><small>' + kauf.datum.split('-').reverse().join('.') + '</small></span></td>' +
+            '<td data-label="Marktwert je Karte">' + euro(karten[kauf.id].preis) + '</td>' +
+            '<td data-label="Zustand"></td>' +
             '<td><button>Entfernen</button></td>';
         zeile.cells[4].textContent = kauf.zustand;
         zeile.querySelector('button').onclick = function () {

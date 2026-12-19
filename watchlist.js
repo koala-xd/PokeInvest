@@ -80,8 +80,8 @@ function zeigeWatchlist() {
     var zeile = liste.insertRow()
     zeile.innerHTML =
       '<td>' + kartenLink(id) + '</td>' +
-      '<td>' + euro(preis) + '</td>' +
-      '<td>–</td>' +
+      '<td data-label="Marktwert">' + euro(preis) + '</td>' +
+      '<td data-label="Zielpreis">–</td>' +
       '<td><button>' + (alarm ? 'Alarm bearbeiten' : 'Alarm erstellen') + '</button></td>' +
       '<td><button>Entfernen</button></td>'
     if (alarm) {

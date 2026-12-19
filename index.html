@@ -9,6 +9,7 @@
   <script defer src="markt.js"></script>
   <script defer src="sammlung.js"></script>
   <script defer src="watchlist.js"></script>
+  <script defer src="dashboard.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -35,7 +36,54 @@
   </nav>
   <main>
     <section id="dashboard">
-      <h1>Mein Portfolio</h1>
+      <div class="titel">
+        <h1>Mein Portfolio</h1>
+        <a class="knopf gelb" href="#markt">+ Karte hinzufügen</a>
+      </div>
+      <div class="zahlen">
+        <div class="box">
+          Gesamtwert
+          <strong id="wert"></strong>
+        </div>
+        <div class="box">
+          Investiert
+          <strong id="investiert"></strong>
+        </div>
+        <div class="box">
+          Wertentwicklung
+          <div id="gewinn"><strong></strong><span></span></div>
+        </div>
+      </div>
+      <div id="verlauf" class="box">
+        <div class="titel">
+          <h2>Portfolioentwicklung</h2>
+          <div id="zeitraum">
+            <button value="1" class="aktiv">1 M</button>
+            <button value="6">6 M</button>
+            <button value="12">1 J</button>
+          </div>
+        </div>
+        <div id="diagramm">
+          <div id="skala"></div>
+          <div id="kerzen"></div>
+          <div id="daten"></div>
+        </div>
+        <p id="keinVerlauf" hidden>Füge eine Karte hinzu, um die Entwicklung deiner Sammlung zu sehen.</p>
+      </div>
+      <div class="zahlen links">
+        <a class="box" href="#sammlung">
+          <div>Anzahl Karten<strong id="anzahl"></strong></div>
+          <div id="stapel"></div>
+        </a>
+        <a class="box" href="#watchlist">
+          <div>Beobachtet<strong id="anzahlWatchlist"></strong></div>
+          <div id="vorschau"></div>
+        </a>
+        <a class="box" href="#watchlist">
+          <div>Preisalarme<strong id="anzahlAlarme"></strong></div>
+          <img class="glocke" src="bilder/glocke.svg" alt="">
+        </a>
+      </div>
     </section>
     <section id="sammlung" hidden>
       <div class="titel">

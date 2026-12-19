@@ -11,7 +11,7 @@ a {
   color: inherit;
   text-decoration: none;
 }
-header, #meldung:not(:empty) {
+header, #zeitraum .aktiv, #meldung:not(:empty) {
   background: #122347;
   color: white;
   padding: 14px 24px;
@@ -39,7 +39,7 @@ nav {
   width: 210px;
   min-height: calc(100vh - 67px);
 }
-nav a, td a, .titel, .aktionen, .filter, .details {
+nav a, td a, .titel, .aktionen, .filter, .details, .links a {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -84,15 +84,25 @@ button, .knopf {
   cursor: pointer;
 }
 .titel, .aktionen, .filter { flex-wrap: wrap; }
-.titel, .filter, .details { margin: 18px 0; }
-.titel:first-child { margin-top: 0; }
-.titel { justify-content: space-between; }
+.titel, .filter, .details, #verlauf { margin: 18px 0; }
+.titel:first-child, #verlauf .titel { margin-top: 0; }
+.titel, .links a, #skala, #daten { justify-content: space-between; }
 #suche { flex: 1 1 220px; }
-#treffer, form, label {
+.zahlen, #treffer, form, label, #diagramm {
   display: grid;
   gap: 16px;
 }
-#infos strong { font-size: 28px; }
+.zahlen { grid-template-columns: repeat(3, 1fr); }
+.zahlen strong, #infos strong { font-size: 28px; }
+#gewinn strong {
+  display: inline;
+  margin-right: 10px;
+}
+.links div img {
+  width: 36px;
+  margin-left: -20px;
+}
+.glocke { width: 36px; }
 #treffer { grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr)); }
 #treffer a {
   max-width: 380px;
@@ -122,9 +132,39 @@ label { gap: 4px; }
   right: 20px;
 }
 
-td button {
+#zeitraum button, #zeitraum .aktiv, td button {
   padding: 7px 12px;
   font-size: 14px;
+}
+#diagramm {
+  grid-template-columns: auto 1fr;
+  font-size: 13px;
+  color: #53617b;
+}
+#skala, #daten, #kerzen { display: flex; }
+#skala {
+  flex-direction: column;
+  margin: -9px 0;
+}
+#daten { grid-column: 2; }
+#kerzen {
+  justify-content: space-around;
+  height: clamp(185px, 27vh, 300px);
+  background: linear-gradient(#e4e9f2 1px, transparent 1px) 0 0 / 100% 25%;
+  border-bottom: 1px solid #e4e9f2;
+}
+.kerze {
+  position: relative;
+  width: 2%;
+  min-height: 2px;
+  background: currentColor;
+}
+.kerze::before {
+  content: "";
+  position: absolute;
+  inset: -6px auto -6px 50%;
+  width: 1px;
+  background: currentColor;
 }
 
 @media (max-width: 900px) {
@@ -150,5 +190,21 @@ td button {
 @media (max-width: 700px) {
   h1 { font-size: 25px; }
   .details { flex-direction: column; }
+  .zahlen { grid-template-columns: 1fr; }
+  .zahlen .box, td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+  }
+  .zahlen strong { font-size: 20px; }
+  #diagramm {
+    gap: 6px;
+    font-size: 11px;
+  }
+  #daten span:nth-child(even), thead { display: none; }
+  table, tbody, tr { display: block; }
+  td[data-label]::before { content: attr(data-label); }
+  td { white-space: normal; }
   .liste { padding: 4px; }
 }

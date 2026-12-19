@@ -8,7 +8,9 @@ function anzeigen() {
   if (seite === 'karte') {
     details(id)
     zeigeAktionen(id)
+    diagramm(id)
   }
+  if (seite === 'dashboard') dashboard()
   if (seite === 'watchlist') zeigeWatchlist()
   if (seite === 'sammlung') {
     zeigeSammlung()
@@ -33,8 +35,13 @@ function anzeigen() {
     link.classList.toggle('aktiv', link.hash === '#' + aktiv)
   }
   document.title = document.querySelector('section:not([hidden]) h1').textContent + ' – PokéInvest'
-  window.scrollTo(0, 0)
 }
 
-window.onhashchange = anzeigen
+window.onhashchange = function () {
+  anzeigen()
+  window.scrollTo(0, 0)
+}
+window.onload = function () {
+  window.scrollTo(0, 0)
+}
 anzeigen()
