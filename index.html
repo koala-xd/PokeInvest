@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="karten.js"></script>
   <script defer src="markt.js"></script>
+  <script defer src="sammlung.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -36,7 +37,19 @@
       <h1>Mein Portfolio</h1>
     </section>
     <section id="sammlung" hidden>
-      <h1>Meine Sammlung</h1>
+      <div class="titel">
+        <h1>Meine Sammlung</h1>
+        <a class="knopf gelb" href="#markt">+ Karte hinzufügen</a>
+      </div>
+      <div class="box liste">
+        <table>
+          <thead>
+            <tr><th>Karte</th><th>Anzahl</th><th>Kaufpreis je Karte</th><th>Marktwert je Karte</th><th>Zustand</th><th></th></tr>
+          </thead>
+          <tbody id="bestand"></tbody>
+        </table>
+        <p id="leer">Deine Sammlung ist leer. Wähle im Markt eine Karte aus.</p>
+      </div>
     </section>
     <section id="markt" hidden>
       <h1>Karten entdecken</h1>
@@ -55,7 +68,9 @@
         <div>
           <h1>Kartendetails</h1>
           <div id="infos"></div>
-          <div class="aktionen"></div>
+          <div class="aktionen">
+            <button type="button" class="gelb" id="hinzufuegen">+ In Sammlung</button>
+          </div>
         </div>
       </div>
     </section>
@@ -63,5 +78,30 @@
       <h1>Meine Watchlist</h1>
     </section>
   </main>
+  <dialog id="kauf">
+    <form>
+      <h2>Karte hinzufügen</h2>
+      <b id="auswahl"></b>
+      <label>Kaufpreis pro Karte (€)
+        <input type="number" name="preis" min="0" max="9999999" step="0.01" required autofocus>
+      </label>
+      <label>Kaufdatum <input type="date" name="datum" required></label>
+      <label>Anzahl <input type="number" name="anzahl" value="1" min="1" max="999" required></label>
+      <label>Zustand
+        <select name="zustand">
+          <option value="Mint">Mint – makellos</option>
+          <option value="Near Mint" selected>Near Mint – fast neuwertig</option>
+          <option value="Excellent">Excellent – leichte Spuren</option>
+          <option value="Good">Good – sichtbare Spuren</option>
+          <option value="Played">Played – stark bespielt</option>
+        </select>
+      </label>
+      <div class="aktionen">
+        <button type="button" onclick="this.closest('dialog').close()">Abbrechen</button>
+        <button class="gelb">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="meldung" role="status"></div>
 </body>
 </html>

@@ -6,6 +6,13 @@ function anzeigen() {
     seite = 'markt'
   }
   if (seite === 'karte') details(id)
+  if (seite === 'sammlung') {
+    zeigeSammlung()
+  }
+  var dialog = document.querySelector('dialog[open]')
+  if (dialog) {
+    dialog.close()
+  }
   if (['dashboard', 'sammlung', 'markt', 'karte', 'watchlist'].indexOf(seite) === -1) {
     seite = 'dashboard'
   }
