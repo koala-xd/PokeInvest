@@ -2,6 +2,9 @@ function anzeigen() {
   var pfad = location.hash.slice(1).split('/')
   var seite = pfad[0]
   var id = pfad[1]
+  if (['dashboard', 'sammlung', 'markt', 'karte', 'watchlist'].indexOf(seite) === -1) {
+    seite = 'dashboard'
+  }
   if (seite === 'karte' && !Object.prototype.hasOwnProperty.call(karten, id)) {
     seite = 'markt'
   }
@@ -18,9 +21,6 @@ function anzeigen() {
   var dialog = document.querySelector('dialog[open]')
   if (dialog) {
     dialog.close()
-  }
-  if (['dashboard', 'sammlung', 'markt', 'karte', 'watchlist'].indexOf(seite) === -1) {
-    seite = 'dashboard'
   }
 
   var bereiche = document.querySelectorAll('section')
